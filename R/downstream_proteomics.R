@@ -57,7 +57,8 @@ proteomics_fit_luminex_marker <- function(
   ) |>
     dplyr::filter(
       .data$diagnosis %in% c(.env$group1, .env$group2),
-      is.finite(.data$value), .data$value >= 0, !is.na(.data$age)
+      is.finite(.data$value), .data$value >= 0, !is.na(.data$age),
+      !is.na(.data$sex)
     ) |>
     dplyr::mutate(
       diagnosis = factor(.data$diagnosis, levels = c(group2, group1))
@@ -68,7 +69,7 @@ proteomics_fit_luminex_marker <- function(
   model <- survival::survreg(
     survival::Surv(
       log2(analysis_value + 1), !censored, type = "left"
-    ) ~ diagnosis + age + assay_batch,
+    ) ~ diagnosis + age + sex + assay_batch,
     data = model_data, dist = "gaussian", robust = TRUE,
     cluster = patient_id
   )

@@ -24,7 +24,7 @@ read_luminex_input <- function(path) {
     path, col_types = "text", na = c("", "NA", "-")
   )
   required <- c(
-    "Origine", "IPP", "Age", "Diagnostic_category", "Diagnosis", "IL_1a"
+    "Origine", "IPP", "Age", "Sex", "Diagnostic_category", "Diagnosis", "IL_1a"
   )
   stopifnot(all(required %in% names(raw)))
   assay_start <- match("IL_1a", names(raw))
@@ -40,6 +40,7 @@ read_luminex_input <- function(path) {
     dplyr::transmute(
       patient_id = as.character(.data$IPP),
       age = as.numeric(.data$Age),
+      sex = dplyr::recode(.data$Sex, F = "female", M = "male"),
       diagnosis = dplyr::if_else(
         .data$Diagnostic_category == "Headache", "CTRL", .data$Diagnosis
       ),
@@ -51,6 +52,7 @@ read_luminex_input <- function(path) {
       dplyr::across(tidyselect::all_of(assays), luminex_numeric_value)
     )
   data$diagnosis <- factor(data$diagnosis, levels = c("CTRL", "GBS", "CIDP"))
+  data$sex <- factor(data$sex, levels = c("female", "male"))
   data$assay_batch <- factor(
     data$assay_batch, levels = c("First batch", "Second batch")
   )
@@ -58,7 +60,8 @@ read_luminex_input <- function(path) {
     dplyr::distinct(.data$patient_id, .data$diagnosis) |>
     dplyr::count(.data$patient_id)
   stopifnot(
-    nrow(data) > 0L, !anyNA(data$patient_id), !anyNA(data$assay_batch),
+    nrow(data) > 0L, !anyNA(data$patient_id), !anyNA(data$sex),
+    !anyNA(data$assay_batch),
     all(patient_diagnoses$n == 1L), all(table(data$diagnosis) >= 4L)
   )
   list(data = data, assays = assays)

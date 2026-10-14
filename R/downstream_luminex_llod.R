@@ -93,7 +93,7 @@ infer_luminex_llod <- function(data, assays, minimum_patients = 5L) {
 luminex_llod_assay_data <- function(data, assay, llod_qc) {
   data |>
     dplyr::transmute(
-      patient_id, diagnosis, age, assay_batch, value = .data[[assay]]
+      patient_id, diagnosis, age, sex, assay_batch, value = .data[[assay]]
     ) |>
     dplyr::left_join(
       dplyr::filter(llod_qc, .data$assay == .env$assay) |>

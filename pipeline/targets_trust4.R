@@ -1,5 +1,19 @@
 targets_trust4 <- list(
   tar_target(
+    sural_5prime_tcr_files,
+    fiveprime_tcr_input_files(),
+    format = "file"
+  ),
+  tar_target(
+    sural_5prime_tcr_comparison,
+    prepare_fiveprime_tcr_comparison(sural_5prime_tcr_files, tcr_contigs)
+  ),
+  tar_target(
+    sural_5prime_tcr_output_files,
+    write_fiveprime_tcr_comparison(sural_5prime_tcr_comparison),
+    format = "file"
+  ),
+  tar_target(
     sural_circtcr_cross_tissue,
     prepare_circtcr_cross_tissue(
       sural_receptor_localization, sural_trust4_v2_tcr_contigs,

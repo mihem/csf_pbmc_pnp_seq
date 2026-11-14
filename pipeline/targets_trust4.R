@@ -14,6 +14,24 @@ targets_trust4 <- list(
     format = "file"
   ),
   tar_target(
+    sural_trust4_gm_3prime_file,
+    "raw/sural/trust4_v2_r2/GM_SN_TRUST4_output_barcode_report.tsv",
+    format = "file"
+  ),
+  tar_target(
+    sural_trust4_library_comparison,
+    prepare_trust4_library_comparison(
+      sural_trust4_gm_3prime_file, sural_metadata_umap,
+      sural_trust4_v2_tcr_contigs, sural_trust4_v2_combined_tcr,
+      sural_trust4_v2_analysis
+    )
+  ),
+  tar_target(
+    sural_trust4_library_comparison_files,
+    write_trust4_library_comparison(sural_trust4_library_comparison),
+    format = "file"
+  ),
+  tar_target(
     sural_circtcr_cross_tissue,
     prepare_circtcr_cross_tissue(
       sural_receptor_localization, sural_trust4_v2_tcr_contigs,

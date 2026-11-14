@@ -1,4 +1,30 @@
 targets_trust4 <- list(
+    sural_receptor_localization_manifest,
+    discover_sural_receptor_localization(sural_receptor_localization_design())
+  ),
+  tar_target(
+    sural_receptor_localization_files,
+    collect_sural_receptor_localization_files(sural_receptor_localization_manifest),
+    format = "file"
+  ),
+  tar_target(
+    sural_receptor_localization_5prime_file,
+    "raw/sural/trust4_v2_r2/supplemental/GM_SN_5_TRUST4_output_barcode_report.tsv",
+    format = "file"
+  ),
+  tar_target(
+    sural_receptor_localization,
+    prepare_sural_receptor_localization(
+      sural_receptor_localization_manifest, sural_receptor_localization_files,
+      sural_metadata_umap, sural_ic_metadata_umap,
+      sural_receptor_localization_5prime_file
+    )
+  ),
+  tar_target(
+    sural_receptor_localization_outputs,
+    write_sural_receptor_localization(sural_receptor_localization, sural_ic_metadata_umap),
+    format = "file"
+  ),
   tar_target(
     sural_trust4_5prime_maps,
     list(

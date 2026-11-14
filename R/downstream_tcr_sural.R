@@ -251,7 +251,13 @@ write_sural_tcr_comparison_workbook <- function(comparison) {
   path
 }
 
-write_sural_tcr_intersection_plot <- function(comparison) {
+label_sural_tcr_plot <- function(plot, sural_label = NULL) {
+  if (is.null(sural_label)) return(plot)
+  subtitle <- paste(c(sural_label, plot$labels$subtitle), collapse = "\n")
+  plot + ggplot2::labs(subtitle = subtitle)
+}
+
+write_sural_tcr_intersection_plot <- function(comparison, sural_label = NULL) {
   path <- file.path(
     sural_tcr_comparison_result_dir(),
     "trb_shared_tissue_intersections.pdf"
@@ -302,11 +308,11 @@ write_sural_tcr_intersection_plot <- function(comparison) {
       axis.text.x = ggplot2::element_text(angle = 45, hjust = 1),
       strip.text = ggplot2::element_text(face = "bold")
     )
-  ggplot2::ggsave(path, plot, width = 10, height = 4.5)
+  ggplot2::ggsave(path, label_sural_tcr_plot(plot, sural_label), width = 10, height = 4.5)
   path
 }
 
-write_sural_tcr_tracking_plot <- function(comparison) {
+write_sural_tcr_tracking_plot <- function(comparison, sural_label = NULL) {
   path <- file.path(
     sural_tcr_comparison_result_dir(),
     "sural_shared_trb_clonotype_tracking.pdf"
@@ -384,7 +390,7 @@ write_sural_tcr_tracking_plot <- function(comparison) {
       strip.text = ggplot2::element_text(face = "bold"),
       legend.position = "right"
     )
-  ggplot2::ggsave(path, plot, width = 8, height = 5.5)
+  ggplot2::ggsave(path, label_sural_tcr_plot(plot, sural_label), width = 8, height = 5.5)
   path
 }
 
@@ -491,7 +497,7 @@ prepare_tcr_intersection_cluster_composition <- function(
 }
 
 write_tcr_intersection_cluster_plot <- function(
-  composition, chain_label, file_name
+  composition, chain_label, file_name, sural_label = NULL
 ) {
   path <- file.path(sural_tcr_comparison_result_dir(), file_name)
   ensure_parent_dir(path)
@@ -546,7 +552,7 @@ write_tcr_intersection_cluster_plot <- function(
       strip.text = ggplot2::element_text(face = "bold"),
       legend.position = "right"
     )
-  ggplot2::ggsave(path, plot, width = 12, height = 5.5)
+  ggplot2::ggsave(path, label_sural_tcr_plot(plot, sural_label), width = 12, height = 5.5)
   path
 }
 
@@ -824,7 +830,7 @@ write_sural_chain_comparison_workbook <- function(comparisons) {
 }
 
 write_sural_chain_intersection_plot <- function(
-  comparison, chain_label, file_name
+  comparison, chain_label, file_name, sural_label = NULL
 ) {
   path <- file.path(sural_tcr_comparison_result_dir(), file_name)
   ensure_parent_dir(path)
@@ -873,12 +879,12 @@ write_sural_chain_intersection_plot <- function(
       axis.text.x = ggplot2::element_text(angle = 45, hjust = 1),
       strip.text = ggplot2::element_text(face = "bold")
     )
-  ggplot2::ggsave(path, plot, width = 10, height = 4.5)
+  ggplot2::ggsave(path, label_sural_tcr_plot(plot, sural_label), width = 10, height = 4.5)
   path
 }
 
 write_sural_chain_tracking_plot <- function(
-  comparison, chain_label, file_name
+  comparison, chain_label, file_name, sural_label = NULL
 ) {
   path <- file.path(sural_tcr_comparison_result_dir(), file_name)
   ensure_parent_dir(path)
@@ -914,7 +920,7 @@ write_sural_chain_tracking_plot <- function(
         title = paste("Sural", chain_label, "clonotypes tracked across tissues")
       ) +
       ggplot2::theme_void()
-    ggplot2::ggsave(path, plot, width = 9, height = 4)
+    ggplot2::ggsave(path, label_sural_tcr_plot(plot, sural_label), width = 9, height = 4)
     return(path)
   }
   plot <- ggplot2::ggplot(
@@ -953,7 +959,7 @@ write_sural_chain_tracking_plot <- function(
     ) +
     ggplot2::theme_classic() +
     ggplot2::theme(strip.text = ggplot2::element_text(face = "bold"))
-  ggplot2::ggsave(path, plot, width = 9, height = 6)
+  ggplot2::ggsave(path, label_sural_tcr_plot(plot, sural_label), width = 9, height = 6)
   path
 }
 
@@ -1000,7 +1006,7 @@ prepare_sural_tcr_normalized_intersections <- function(beta, chain_comparisons) 
   data
 }
 
-write_sural_tcr_normalized_intersection_outputs <- function(data) {
+write_sural_tcr_normalized_intersection_outputs <- function(data, sural_label = NULL) {
   root <- sural_tcr_comparison_result_dir()
   paths <- file.path(
     root,
@@ -1058,7 +1064,7 @@ write_sural_tcr_normalized_intersection_outputs <- function(data) {
       axis.text.x = ggplot2::element_text(angle = 45, hjust = 1),
       strip.text = ggplot2::element_text(face = "bold")
     )
-  ggplot2::ggsave(paths[[2L]], plot, width = 13, height = 7)
+  ggplot2::ggsave(paths[[2L]], label_sural_tcr_plot(plot, sural_label), width = 13, height = 7)
   paths
 }
 
@@ -1173,7 +1179,7 @@ write_sural_tcr_expansion_workbook <- function(expansion) {
   path
 }
 
-write_sural_tcr_expansion_plot <- function(expansion) {
+write_sural_tcr_expansion_plot <- function(expansion, sural_label = NULL) {
   path <- file.path(
     sural_tcr_comparison_result_dir(),
     "tcr_10x_expansion_by_sural_sharing.pdf"
@@ -1236,7 +1242,7 @@ write_sural_tcr_expansion_plot <- function(expansion) {
       axis.text.x = ggplot2::element_text(angle = 45, hjust = 1),
       strip.text = ggplot2::element_text(face = "bold")
     )
-  ggplot2::ggsave(path, plot, width = 12, height = 8)
+  ggplot2::ggsave(path, label_sural_tcr_plot(plot, sural_label), width = 12, height = 8)
   path
 }
 
@@ -1493,7 +1499,7 @@ write_sural_tcr_cluster_enrichment_workbook <- function(enrichment) {
   path
 }
 
-write_sural_tcr_cluster_enrichment_plot <- function(enrichment) {
+write_sural_tcr_cluster_enrichment_plot <- function(enrichment, sural_label = NULL) {
   path <- file.path(
     sural_tcr_comparison_result_dir(),
     "tcr_cluster_enrichment_dotplot.pdf"
@@ -1584,6 +1590,6 @@ write_sural_tcr_cluster_enrichment_plot <- function(enrichment) {
       axis.text.x = ggplot2::element_text(angle = 45, hjust = 1),
       panel.spacing = grid::unit(0.8, "lines")
     )
-  ggplot2::ggsave(path, plot, width = 12, height = 9)
+  ggplot2::ggsave(path, label_sural_tcr_plot(plot, sural_label), width = 12, height = 9)
   path
 }

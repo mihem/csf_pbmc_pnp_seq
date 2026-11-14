@@ -1,4 +1,17 @@
 targets_trust4 <- list(
+  tar_target(
+    sural_circtcr_cross_tissue,
+    prepare_circtcr_cross_tissue(
+      sural_receptor_localization, sural_trust4_v2_tcr_contigs,
+      sc_tcr, sural_tcr_cluster_enrichment_config
+    )
+  ),
+  tar_target(
+    sural_circtcr_cross_tissue_files,
+    write_circtcr_cross_tissue(sural_circtcr_cross_tissue),
+    format = "file"
+  ),
+  tar_target(
     sural_receptor_localization_manifest,
     discover_sural_receptor_localization(sural_receptor_localization_design())
   ),
